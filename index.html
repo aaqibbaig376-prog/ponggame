@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ping Pong (with Sound & Winner)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Ping Pong</h1>
+    <div id="scoreboard">
+      <div class="score player"><span id="playerScore">0</span></div>
+      <div class="score divider">—</div>
+      <div class="score computer"><span id="computerScore">0</span></div>
+    </div>
+
+    <div class="game-wrap">
+      <canvas id="game" width="900" height="400" tabindex="0" aria-label="Pong game canvas"></canvas>
+
+      <!-- Game over overlay -->
+      <div id="gameOver" class="overlay hidden" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="overlay-panel">
+          <h2 id="winnerText">Player Wins!</h2>
+          <p id="winnerSubtitle">Press <strong>Play Again</strong> or press <strong>R</strong> to restart.</p>
+          <div class="overlay-actions">
+            <button id="playAgainBtn">Play Again</button>
+            <button id="closeBtn" class="muted">Close</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="controls">
+      <p>Controls: Move mouse over the canvas or use ↑ / ↓ arrow keys to move the left paddle.</p>
+      <p>Press Space to pause/unpause. Press R to reset scores / restart after game over.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

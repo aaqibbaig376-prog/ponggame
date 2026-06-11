@@ -1,0 +1,55 @@
+:root{
+  --bg:#19b5ad;
+  --panel:#121a26;
+  --accent:#f8f9fa;
+  --muted:#98a1b3;
+  --paddle:#ffffff;
+  --ball:hsl(5, 94%, 49%)
+  --overlay-bg: rgba(2,6,23,0.72);
+  --accent-2: #56f0c4;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,var(--bg),#07101a);color:var(--accent)}
+.container{max-width:980px;margin:28px auto;padding:18px;text-align:center}
+h1{margin:0 0 12px;font-weight:600}
+#scoreboard{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:12px;font-size:28px;color:var(--accent)}
+.score{min-width:64px}
+.score.divider{color:var(--muted)}
+.game-wrap{position:relative;display:flex;justify-content:center;background:rgba(255,255,255,0.02);padding:14px;border-radius:10px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+canvas{background:linear-gradient(180deg,#06111a,#04202b);border-radius:6px;display:block;max-width:100%}
+.controls{margin-top:12px;color:var(--muted);font-size:14px}
+.footer{margin-top:20px;color:var(--muted);font-size:13px}
+
+/* overlay (game over) */
+.overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--overlay-bg);
+  border-radius:6px;
+  transition:opacity 200ms ease;
+}
+.overlay.hidden{opacity:0;pointer-events:none;visibility:hidden}
+.overlay-panel{
+  background:linear-gradient(180deg,#0b1220,#07101a);
+  padding:22px 28px;
+  border-radius:10px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.6);
+  color:var(--accent);
+  text-align:center;
+  min-width:320px;
+}
+.overlay-panel h2{margin:0 0 6px;font-size:24px}
+.overlay-panel p{margin:0 0 14px;color:var(--muted)}
+.overlay-actions{display:flex;gap:12px;justify-content:center}
+button{cursor:pointer;padding:8px 14px;border-radius:8px;border:0;background:var(--accent-2);color:#062226;font-weight:600}
+button.muted{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04);font-weight:600}
+
+/* small screen adjustments */
+@media (max-width:640px){
+  #scoreboard{font-size:20px}
+  .overlay-panel{min-width:260px;padding:18px}
+}
